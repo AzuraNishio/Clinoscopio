@@ -95,7 +95,7 @@ int configVelocidade(){
 }
 
 void loop(){
-  RPM = configVelocidade() * 0.5;
+  RPM = 2;//configVelocidade() * 0.5;
   float MillisPorBloco = passosPorBloco / ((RPM / 60000) * passosPorRotacao);
   unsigned long time = millis();
   unsigned long blocoMs = (unsigned long)MillisPorBloco;
@@ -106,7 +106,7 @@ void loop(){
 
   
   if (cicle < (unsigned long)(passosPorBloco * millisPorPasso)){
-    updMotor(cicle / (unsigned long)millisPorPasso);
+    updMotorForte(cicle / (unsigned long)millisPorPasso);
   } else {
     pararMotor();
   }
